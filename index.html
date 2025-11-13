@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gmail 别名生成器</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Gmail 别名生成器</h1>
+      <p class="subtitle">批量创建、复制与导出 Gmail 别名，快速管理不同场景邮箱</p>
+    </header>
+
+    <section class="card">
+      <div class="field">
+        <label for="emailInput">原始 Gmail 地址</label>
+        <input id="emailInput" type="email" placeholder="例如：yourname@gmail.com" />
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="keywordsInput">自定义关键词（逗号分隔）</label>
+          <input id="keywordsInput" type="text" placeholder="shopping,forum,client" />
+        </div>
+        <div class="field checkbox">
+          <label>
+            <input id="usePresetCheckbox" type="checkbox" checked />
+            使用内置分类关键词
+          </label>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="countInput">数字序列数量</label>
+          <input id="countInput" type="number" min="0" value="0" />
+        </div>
+        <div class="field">
+          <label for="startInput">起始数字</label>
+          <input id="startInput" type="number" min="0" value="1" />
+        </div>
+        <div class="field">
+          <label for="padInput">零填充位数</label>
+          <input id="padInput" type="number" min="0" value="2" />
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field checkbox">
+          <label>
+            <input id="dotToggle" type="checkbox" />
+            生成圆点变体（最多）
+          </label>
+        </div>
+        <div class="field">
+          <label for="dotMaxInput">圆点变体上限</label>
+          <input id="dotMaxInput" type="number" min="1" value="32" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" class="primary">生成别名</button>
+        <button id="copyAllBtn">复制全部</button>
+        <button id="exportCsvBtn">导出 CSV</button>
+        <button id="exportTxtBtn">导出 TXT</button>
+      </div>
+      <div id="errorBox" class="error" hidden></div>
+    </section>
+
+    <section class="card">
+      <div class="results-header">
+        <div>已生成 <span id="resultsCount">0</span> 个别名</div>
+        <div class="hint">所有别名邮件将进入原始收件箱，可通过 Gmail 过滤器管理</div>
+      </div>
+      <div id="resultsList" class="results"></div>
+    </section>
+
+    <section class="card tips">
+      <h2>使用建议</h2>
+      <ul>
+        <li>加号模式：yourname+关键词@gmail.com，适合购物、论坛、客服等分类</li>
+        <li>圆点规则：y.o.u.r.n.a.m.e@gmail.com 与 yourname@gmail.com 等效</li>
+        <li>通过过滤器按收件人地址包含“+关键词”自动分类</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
